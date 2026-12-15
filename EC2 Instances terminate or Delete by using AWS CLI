@@ -1,0 +1,6 @@
+Comment:
+aws ec2 terminate-instances --instance-ids i-5203422c
+
+Here:
+terminate-instances--------> comment for terminate instance
+instance-ids------------> Id for the installed instances
