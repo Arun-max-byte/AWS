@@ -1,0 +1,9 @@
+Comment:
+aws ec2 run-instances --image-id ami-0bea84de378110048 --count 1 --instance-type t3.micro --key-name MyKeyPair --security-group-ids sg-00cf9b1ca2892cca8 --subnet-id subnet-0b9bd34811eac74e5
+
+Here : 
+image-id------> our OS Image ID we can see it in AWS Console.
+instance-type----> our type on instances like t2.micro,t3.micro or t3.small.
+key-name------> our key pair details which is we can create.
+security-group-ids---------> Our security group id values
+subnet-id------------> our subnet id
