@@ -1,0 +1,32 @@
+#!bin/bash
+##############################
+# Auther : Arun
+# Date : 16-12-2026
+# Version : v1
+# This script will report the AWS resource usage
+##############################
+
+##############################
+# Note : We can take the AWS CLI documentation reference for commands 
+##############################
+
+# AWS S3
+# AWS EC2
+# AWS Lambda
+# AWS IAM Users
+
+
+# List the S3 Buckets
+aws s3 ls
+
+#List the EC2 Instances
+aws ec2 describe-instances
+
+#List Lambda
+aws lambda list-functions
+
+#List IAM Users
+aws iam list-users
+
+:wq!
+Save and Quit
