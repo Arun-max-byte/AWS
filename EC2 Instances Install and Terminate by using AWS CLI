@@ -7,3 +7,8 @@ instance-type----> our type on instances like t2.micro,t3.micro or t3.small.
 key-name------> our key pair details which is we can create.
 security-group-ids---------> Our security group id values
 subnet-id------------> our subnet id.
+
+Comment:
+aws ec2 terminate-instances --instance-ids i-5203422c
+
+For terminate the EC2 instance the above comment
