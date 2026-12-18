@@ -30,8 +30,11 @@ aws iam list-users
 
 :wq!
 Save and Quit
+
+
 Before that in AWS EC2 instance the machine also we should need to install AWS CLI so then only we can connect it with our AWS Console.
 The below for the comments for AWS CLI installation on ubuntu.
+
 Step 1: Update Ubuntu packages
 Run:
 sudo apt update
