@@ -30,3 +30,40 @@ aws iam list-users
 
 :wq!
 Save and Quit
+Before that in AWS EC2 instance the machine also we should need to install AWS CLI so then only we can connect it with our AWS Console.
+The below for the comments for AWS CLI installation on ubuntu.
+Step 1: Update Ubuntu packages
+Run:
+sudo apt update
+
+
+Then install the required utilities:
+sudo apt install -y curl unzip
+
+
+Step 2: Download AWS CLI Version 2
+Your EC2 instance is a T3 instance, which uses the x86_64 architecture.
+
+Run:
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+
+
+Step 3: Extract the downloaded file
+unzip awscliv2.zip
+
+
+Step 4: Install AWS CLI
+sudo ./aws/install
+
+
+Step 5: Verify installation
+aws --version
+
+
+Expected output will look similar to:
+aws-cli/2.x.x Python/3.x.x Linux/x.x.x exe/x86_64.ubuntu
+
+After that we can configure the AWS CLI as same as our windows machine like below.
+#comment
+aws configure
+It will ask for Access key and secrat key than we can proceed.
