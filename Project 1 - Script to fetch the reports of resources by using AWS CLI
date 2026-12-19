@@ -74,3 +74,21 @@ After that we can configure the AWS CLI as same as our windows machine like belo
 #comment
 aws configure
 It will ask for Access key and secrat key than we can proceed.
+
+The script is automate by using crontab below are the notes.
+the crontab
+crontab -e -----------> to edit the cronjob
+crontab -l -----------> to list the cronjob
+crontab -r -----------> to remove the cronjob
+
+In cronjob
+m h dom mon dow command
+m ----> for minutes  it should be ( 0 to 59 )
+h ----> for hours it should be ( 0 to 23 )
+dom -----> for day of month it should be ( 1 to 31 )
+mon -----> month it should be (1 to 12 or First three letters of months either full caps or small like JAN to DEC or jan to dec )
+dow -----> day of week it should be (1 to 12 or First three letters of months either full caps or small like SUN to SAT or san to sat )
+command --------> command for what to execute 
+
+In Crontab the files automate
+*/4 * * * * /home/ubuntu/aws_tracker > /home/ubuntu/aws_tracker_reports
