@@ -92,3 +92,6 @@ command --------> command for what to execute
 
 In Crontab the files automate
 */4 * * * * /home/ubuntu/aws_tracker > /home/ubuntu/aws_tracker_reports
+
+To view live cronjob executions.
+sudo tail -f /var/log/syslog | grep CRON
