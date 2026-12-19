@@ -91,7 +91,11 @@ dow -----> day of week it should be (1 to 12 or First three letters of months ei
 command --------> command for what to execute 
 
 In Crontab the files automate
-*/4 * * * * /home/ubuntu/aws_tracker > /home/ubuntu/aws_tracker_reports
+*/4 * * * * /home/ubuntu/aws_tracker > /home/ubuntu/aws_tracker_reports ///////////////////// 
+Here:
+*/4 -----> Every 4 minutes the reports will fetch
+> ----------> Means Overwrites the reports on the folder
+>> -----------> Means append (add) the reports on the folder
 
 To view live cronjob executions.
 sudo tail -f /var/log/syslog | grep CRON
