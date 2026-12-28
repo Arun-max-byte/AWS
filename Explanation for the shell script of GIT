@@ -1,0 +1,343 @@
+The main purpose of this script is:
+
+To connect to GitHub using the GitHub API and display all users who have read access to a particular repository.
+
+For example, suppose you have a GitHub repository:
+- Repository Owner: Arunkumar
+- Repository Name: Linux-Project
+The script checks who has permission to read that repository and displays their GitHub usernames.
+1. Bash interpreter
+#!/bin/bash
+
+
+What does it mean?
+- #! is called a shebang.
+- /bin/bash tells Linux to execute this script using the Bash shell.
+In simple words, it tells Linux:
+
+"Run this file using Bash."
+2. GitHub API URL
+API_URL="https://api.github.com"
+
+
+What does it mean?
+
+This variable stores the GitHub API's main URL.
+
+An API (Application Programming Interface) allows one application to communicate with another application.
+
+Here, your Linux script communicates with GitHub through its API.
+
+For example:
+https://api.github.com
+
+
+When you want to access repository information, you add an endpoint to this URL.
+3. GitHub username and token
+USERNAME=$username
+TOKEN=$token
+
+
+What does it mean?
+
+These variables store your GitHub authentication details.
+Variable	Purpose
+USERNAME	Your GitHub username
+TOKEN	Your GitHub Personal Access Token
+For example:
+username="arunkumar"
+token="github_personal_access_token"
+
+
+The token is used to authenticate your request.
+Security warning
+Never hardcode your actual GitHub token in a script or upload it to GitHub.
+
+A better approach is to use environment variables:
+USERNAME="${GITHUB_USERNAME}"
+TOKEN="${GITHUB_TOKEN}"
+
+
+4. Repository information
+REPO_OWNER=$1
+REPO_NAME=$2
+
+
+What does it mean?
+
+This is where your script receives input from the command line.
+- $1 = First argument.
+- $2 = Second argument.
+For example, execute:
+./github.sh Arunkumar Linux-Project
+
+
+Then:
+REPO_OWNER=Arunkumar
+REPO_NAME=Linux-Project
+
+
+You don't need to manually edit the script every time you want to check another repository.
+5. GitHub API GET function
+function github_api_get {
+    local endpoint="$1"
+    local url="${API_URL}/${endpoint}"
+
+    curl -s -u "${USERNAME}:${TOKEN}" "$url"
+}
+
+
+This is one of the important sections.
+
+Let's break it down.
+
+Line 1:
+function github_api_get {
+
+
+Creates a function named github_api_get.
+
+A function is a reusable block of commands.
+
+Line 2:
+local endpoint="$1"
+
+
+Stores the first argument passed to the function.
+
+For example:
+github_api_get "repos/Arunkumar/Linux-Project/collaborators"
+
+
+Here, $1 contains:
+repos/Arunkumar/Linux-Project/collaborators
+
+
+Line 3:
+local url="${API_URL}/${endpoint}"
+
+
+Combines the main GitHub API URL and endpoint.
+
+The final URL becomes:
+https://api.github.com/repos/Arunkumar/Linux-Project/collaborators
+
+
+Line 4:
+curl -s -u "${USERNAME}:${TOKEN}" "$url"
+
+
+This command sends an HTTP GET request to GitHub.
+
+Understanding the options:
+Command	Meaning
+curl	Transfers data from a URL
+-s	Silent mode; hides progress output
+-u	Sends authentication credentials
+"""$url"""	Target API URL
+In simple words:
+
+"Connect to GitHub, authenticate using my credentials, and retrieve repository collaborator information."
+6. Function to list users with read access
+function list_users_with_read_access {
+    local endpoint="repos/${REPO_OWNER}/${REPO_NAME}/collaborators"
+
+
+This function retrieves the collaborators of the specified repository.
+
+For example, the endpoint becomes:
+repos/Arunkumar/Linux-Project/collaborators
+
+
+Next:
+collaborators="$(github_api_get "$endpoint" | jq -r '.[] | select(.permissions.pull == true) | .login')"
+
+
+Important command
+This is the main processing command.
+
+Let's divide it into four parts.
+
+Part 1:
+github_api_get "$endpoint"
+
+
+Calls the previous function and gets collaborator information from GitHub.
+
+GitHub returns the information in JSON format.
+
+Example response (simplified):
+[
+  {
+    "login": "user1",
+    "permissions": {
+      "pull": true,
+      "push": false
+    }
+  },
+  {
+    "login": "user2",
+    "permissions": {
+      "pull": true,
+      "push": true
+    }
+  },
+  {
+    "login": "user3",
+    "permissions": {
+      "pull": false,
+      "push": false
+    }
+  }
+]
+
+
+Part 2:
+| jq
+
+
+jq is a Linux command-line tool used to process JSON data.
+
+It helps extract specific information from JSON responses.
+
+Part 3:
+-r '.[]'
+
+
+- . represents the complete JSON data.
+- [ ] iterates through each item in the JSON array.
+- -r displays raw text without JSON quotation marks.
+Part 4:
+select(.permissions.pull == true) | .login
+
+
+This filters the users.
+- select() checks the condition.
+- .permissions.pull == true checks whether the user has read permission.
+- .login extracts only the GitHub username.
+So the output will be:
+user1
+user2
+
+
+User3 will not appear because the pull permission is false.
+7. Display the results
+if [[ -z "$collaborators" ]]; then
+    echo "No users with read access found for ${REPO_OWNER}/${REPO_NAME}."
+else
+    echo "Users with read access to ${REPO_OWNER}/${REPO_NAME}:"
+    echo "$collaborators"
+fi
+
+
+This section checks whether the script found any users.
+
+Understanding the condition:
+if [[ -z "$collaborators" ]]
+
+
+-z checks whether a variable is empty.
+- Empty = No users found.
+- Not empty = Users found.
+If no users are found:
+No users with read access found for Arunkumar/Linux-Project.
+
+
+If users are found:
+Users with read access to Arunkumar/Linux-Project:
+user1
+user2
+
+
+8. Main script execution
+echo "Listing users with read access to ${REPO_OWNER}/${REPO_NAME}..."
+list_users_with_read_access
+
+
+These are the final two commands.
+
+First command:
+echo "Listing users with read access..."
+
+
+Displays a message on the terminal.
+
+Second command:
+list_users_with_read_access
+
+
+Calls the function and starts the actual process.
+9. Complete execution flow
+Let's understand how everything connects.
+Start Bash Script
+
+./github.sh Arunkumar Linux-Project
+
+Read Inputs
+
+Repository owner and repository name
+
+Authenticate with GitHub
+
+Username + Personal Access Token
+
+GitHub API Request
+
+Retrieve repository collaborators
+
+Process JSON using jq
+
+Filter users with pull == true
+
+Display Results
+
+Show users with read access
+
+
+10. How to execute this script in Ubuntu
+Step 1: Install required packages
+sudo apt update
+sudo apt install curl jq -y
+
+
+Step 2: Create the script
+nano github.sh
+
+
+Paste your script into the file.
+
+Step 3: Configure credentials
+export GITHUB_USERNAME="your_username"
+export GITHUB_TOKEN="your_token"
+
+
+Make sure the script uses:
+USERNAME="${GITHUB_USERNAME}"
+TOKEN="${GITHUB_TOKEN}"
+
+
+Step 4: Give execution permission
+chmod +x github.sh
+
+
+Step 5: Execute
+./github.sh Arunkumar Linux-Project
+
+
+11. Important concepts you learned
+Concept	Meaning
+Bash	Linux scripting language
+Variable	Stores information
+Function	Reusable command block
+$1, $2	Command-line arguments
+curl	Communicates with APIs
+API	Allows applications to communicate
+JSON	Data exchange format
+jq	Processes JSON
+if/else	Conditional execution
+echo	Prints output
+-z	Checks whether a string is empty
+
+
+One important technical note: Your script checks the pull permission, which generally represents read access. However, it currently doesn't handle API pagination, 
+so repositories with many collaborators may require additional requests. Also, the collaborators endpoint requires an appropriate token permission.
